@@ -1,0 +1,98 @@
+/* ── Patient Panel */
+.patient-panel { transition: box-shadow .25s, border-color .25s }
+.patient-panel.panel-active { border-color: rgba(145,196,195,.45) !important; box-shadow: 0 0 0 3px rgba(145,196,195,.08), var(--card-shadow,none) }
+.patient-panel-header { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.patient-panel-title  { display:flex; align-items:center; gap:11px }
+.patient-icon-wrap    { width:34px;height:34px;border-radius:10px;background:rgba(145,196,195,.12);border:1px solid rgba(145,196,195,.2);display:flex;align-items:center;justify-content:center;color:#91C4C3;flex-shrink:0 }
+.patient-panel-name   { font-size:13.5px;font-weight:700;color:var(--text);line-height:1.2 }
+.patient-panel-sub    { font-size:11px;color:var(--text-dim);margin-top:1px;transition:color .2s }
+
+/* ── Toggle switch  */
+.toggle-btn   { display:flex;align-items:center;gap:7px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0 }
+.toggle-track { position:relative;display:inline-flex;align-items:center;width:44px;height:24px;background:var(--border,#2a3a44);border-radius:999px;transition:background .22s;border:1.5px solid rgba(255,255,255,.06) }
+.toggle-btn.on .toggle-track { background:#91C4C3;border-color:rgba(255,255,255,.12) }
+.toggle-thumb { position:absolute;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .22s;color:var(--border,#2a3a44) }
+.toggle-btn.on .toggle-thumb { transform:translateX(20px);color:#91C4C3 }
+.toggle-label { font-size:12px;font-weight:700;color:var(--text-dim);min-width:22px;transition:color .2s;letter-spacing:.02em }
+.toggle-btn.on .toggle-label { color:#91C4C3 }
+
+/* ── Collapsible form */
+.patient-form-wrap      { display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1) }
+.patient-form-wrap.open { grid-template-rows:1fr }
+.patient-form-inner     { overflow:hidden }
+.pf-divider             { height:1px;background:var(--border,rgba(255,255,255,.07));margin:14px 0 16px }
+.pf-row                 { display:flex;gap:12px;margin-bottom:12px }
+.pf-group               { display:flex;flex-direction:column;gap:5px }
+.pf-grow                { flex:1 }
+.pf-label               { font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.05em;text-transform:uppercase }
+.req                    { color:#e05a5a }
+.pf-optional            { font-weight:400;opacity:.6;text-transform:none;letter-spacing:0 }
+.pf-input               { background:var(--input-bg,rgba(255,255,255,.04));border:1px solid var(--border,rgba(255,255,255,.09));border-radius:8px;padding:9px 11px;font-size:13px;color:var(--text);outline:none;width:100%;box-sizing:border-box;font-family:inherit;transition:border-color .18s,box-shadow .18s }
+.pf-input:focus         { border-color:#91C4C3;box-shadow:0 0 0 3px rgba(145,196,195,.13) }
+.pf-input.error         { border-color:#e05a5a }
+.pf-input.error:focus   { box-shadow:0 0 0 3px rgba(224,90,90,.13) }
+.pf-textarea            { resize:vertical;min-height:68px;line-height:1.5;margin-bottom:0 }
+.pf-err                 { font-size:11px;color:#e05a5a }
+
+/* ── Drop zone */
+.dropzone.has-file { padding:14px 18px;cursor:default }
+.dz-file-preview   { display:flex;align-items:center;gap:12px;width:100% }
+.dz-file-icon      { width:36px;height:36px;border-radius:9px;background:rgba(145,196,195,.12);display:flex;align-items:center;justify-content:center;color:#91C4C3;flex-shrink:0 }
+.dz-fname          { font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.dz-fsize          { font-size:11px;color:var(--text-dim);margin-top:1px }
+.dz-rm             { margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text-dim);padding:4px;display:flex;align-items:center;border-radius:4px }
+.dz-rm:hover       { color:var(--text);background:rgba(255,255,255,.05) }
+
+/* ── Chips  */
+.patient-chip,.anon-chip { display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:5px 12px;font-size:12px;margin-bottom:14px }
+.patient-chip            { background:rgba(145,196,195,.1);border:1px solid rgba(145,196,195,.22);color:var(--text-mid) }
+.patient-chip strong     { color:var(--text) }
+.anon-chip               { background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--text-dim);font-style:italic }
+.chip-sep                { opacity:.35 }
+
+/* ── Scanning  */
+.scanning-state     { display:flex;flex-direction:column;align-items:center;padding:40px 0 24px }
+.scan-pulse svg     { animation:pulse 1.8s ease-in-out infinite }
+@keyframes pulse    { 0%,100%{opacity:.6;transform:scale(.97)} 50%{opacity:1;transform:scale(1.03)} }
+.scan-progress      { width:160px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:16px }
+.scan-progress-fill { height:100%;width:35%;background:#91C4C3;border-radius:2px;animation:prog 1.8s ease-in-out infinite }
+@keyframes prog     { 0%{transform:translateX(-200%)} 100%{transform:translateX(500%)} }
+
+/* ── Upload error  */
+.upload-error { display:flex;align-items:center;gap:7px;background:rgba(224,90,90,.08);border:1px solid rgba(224,90,90,.22);color:#e05a5a;border-radius:8px;padding:9px 12px;font-size:12.5px;margin-top:12px }
+
+/* ── Re-scan button */
+.tbl-btn-rescan                  { border-color:rgba(224,160,60,.35)!important;background:rgba(224,160,60,.08)!important;color:#e6a83c!important }
+.tbl-btn-rescan:hover:not(:disabled) { background:rgba(224,160,60,.18)!important;border-color:rgba(224,160,60,.55)!important }
+.tbl-btn-rescan:disabled         { opacity:.55;cursor:default }
+.tbl-rescan-inner                { display:inline-flex;align-items:center;gap:5px }
+.tbl-spinner                     { width:10px!important;height:10px!important;border-width:1.5px!important;border-color:rgba(230,168,60,.35)!important;border-top-color:#e6a83c!important }
+
+/* ── Analytics  */
+.an-chart-wrap { position:relative;width:100% }
+.an-legend      { display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-mid);margin-bottom:14px }
+.an-legend-item { display:flex;align-items:center;gap:5px }
+.an-legend-dot  { width:10px;height:10px;border-radius:3px;flex-shrink:0 }
+.an-legend-val  { font-weight:700;color:var(--text);margin-left:2px }
+
+.an-select {
+  font-size:12px;padding:5px 12px;border-radius:999px;
+  border:1.5px solid var(--border);
+  background:var(--acc-bg,rgba(145,196,195,.06));
+  color:var(--text);cursor:pointer;font-family:inherit;
+  transition:border-color .18s;outline:none;
+}
+.an-select:hover  { border-color:var(--accent,#80A1BA) }
+.an-select:focus  { border-color:var(--accent,#80A1BA);box-shadow:0 0 0 3px rgba(145,196,195,.12) }
+
+.btn-spinner     { display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite }
+@keyframes spin  { to{transform:rotate(360deg)} }
+.btn-scan        { display:flex;align-items:center;justify-content:center;gap:7px }
+.opt-section-label { font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:9px;letter-spacing:.05em;text-transform:uppercase }
+.opt-chips-row   { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+.opt-chip        { display:flex;align-items:center;gap:6px }
+.tbl-empty,.tbl-loading { padding:32px;text-align:center;color:var(--text-dim);font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px }
+.panel-ttl       { display:flex;align-items:center;gap:7px }
+.result-meta     { display:flex;align-items:center;gap:14px;font-size:11px;color:var(--text-dim);margin:10px 0 14px }
+.result-meta svg { vertical-align:middle;margin-right:4px;opacity:.6 }
+.result-actions  { display:flex;gap:10px;margin-top:4px }

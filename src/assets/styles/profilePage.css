@@ -1,0 +1,227 @@
+/* ── Hero header */
+.pf-hero {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.pf-hero-av {
+  width: 64px; height: 64px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(145,196,195,.35), rgba(180,222,189,.2));
+  border: 1.5px solid rgba(145,196,195,.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800; color: #91C4C3; flex-shrink: 0;
+}
+.pf-hero-info { flex: 1; min-width: 160px }
+.pf-hero-stats {
+  display: flex; gap: 20px; flex-shrink: 0; flex-wrap: wrap;
+  padding-left: 20px; border-left: 1px solid rgba(255,255,255,.07);
+}
+.pf-stat     { text-align: center }
+.pf-stat-val { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1 }
+.pf-stat-lbl { font-size: 10.5px; color: var(--text-dim); margin-top: 3px; text-transform: uppercase; letter-spacing: .04em }
+
+/* ── Grid layout */
+.pf-grid         { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.pf-section-full { grid-column: 1 / -1 }
+
+/* ── Inline error */
+.pf-error {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(224,90,90,.08); border: 1px solid rgba(224,90,90,.22);
+  color: #e05a5a; border-radius: 8px; padding: 9px 12px;
+  font-size: 13px; margin-bottom: 14px;
+}
+
+/* ── Button row */
+.pf-btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px }
+
+/* ── Toggle switch */
+.pf-pref-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.pf-pref-lbl { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 3px }
+.pf-pref-sub { font-size: 12px; color: var(--text-dim); line-height: 1.4 }
+.pf-toggle {
+  position: relative; width: 44px; height: 24px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.1); cursor: pointer; flex-shrink: 0;
+  transition: background .22s, border-color .22s; padding: 0;
+  background: var(--border, #2a3a44);
+}
+.pf-toggle.on  { background: #91C4C3; border-color: rgba(255,255,255,.15) }
+.pf-toggle-thumb {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.pf-toggle.on .pf-toggle-thumb { transform: translateX(20px) }
+
+/* ── Danger section */
+.pf-danger-section { border-color: rgba(224,90,90,.15) !important }
+.pf-danger-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 6px 0; flex-wrap: wrap;
+}
+
+
+/* Blurred backdrop */
+.nv-popup-backdrop {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Card */
+.nv-popup {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px;
+  width: 420px; max-width: calc(100vw - 32px);
+  padding: 32px 28px 24px;
+  border-radius: 20px; overflow: hidden; text-align: center;
+  cursor: default;
+  /* Light */
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,.07);
+  box-shadow: 0 16px 48px rgba(0,0,0,.15), 0 4px 12px rgba(0,0,0,.08);
+}
+/* Dark */
+:global(.dark) .nv-popup {
+  background: #0e1a26;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 16px 48px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.35);
+}
+
+/* Close × */
+.nv-popup-x {
+  position: absolute; top: 14px; right: 14px;
+  width: 26px; height: 26px; border-radius: 50%;
+  border: none; background: transparent; color: #aaa;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s; padding: 0;
+}
+.nv-popup-x:hover { background: rgba(0,0,0,.07); color: #555 }
+:global(.dark) .nv-popup-x       { color: rgba(255,255,255,.35) }
+:global(.dark) .nv-popup-x:hover { background: rgba(255,255,255,.08); color: rgba(255,255,255,.8) }
+
+/* Icon badge */
+.nv-popup-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.nv-popup-icon--danger { background: rgba(224,90,90,.1); color: #e05a5a }
+:global(.dark) .nv-popup-icon--danger { background: rgba(224,90,90,.18); color: #e05a5a }
+
+.nv-icon-circle--danger { stroke: #e05a5a; fill: rgba(224,90,90,.08) }
+:global(.dark) .nv-icon-circle--danger { stroke: #e05a5a; fill: rgba(224,90,90,.12) }
+
+/* Text body */
+.nv-popup-body { display: flex; flex-direction: column; gap: 8px; width: 100% }
+
+.nv-popup-title {
+  font-size: 16px; font-weight: 800; line-height: 1.25;
+  color: #111; letter-spacing: -.01em;
+}
+:global(.dark) .nv-popup-title { color: #f0f4f8 }
+
+.nv-popup-msg {
+  font-size: 13px; line-height: 1.6; color: #666;
+}
+:global(.dark) .nv-popup-msg { color: rgba(255,255,255,.5) }
+
+/* Confirmation label + input */
+.nv-popup-confirm-label {
+  font-size: 12.5px; color: #888; margin-top: 4px;
+}
+:global(.dark) .nv-popup-confirm-label { color: rgba(255,255,255,.4) }
+
+.nv-popup-input {
+  width: 100%; box-sizing: border-box;
+  padding: 9px 14px; border-radius: 999px;
+  border: 1.5px solid rgba(0,0,0,.13);
+  background: rgba(0,0,0,.03);
+  font-size: 13.5px; font-weight: 700; letter-spacing: .12em;
+  text-align: center; font-family: inherit; outline: none;
+  color: #111;
+  transition: border-color .18s, box-shadow .18s;
+}
+.nv-popup-input:focus {
+  border-color: #e05a5a;
+  box-shadow: 0 0 0 3px rgba(224,90,90,.12);
+}
+:global(.dark) .nv-popup-input {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.12);
+  color: #f0f4f8;
+}
+:global(.dark) .nv-popup-input::placeholder { color: rgba(255,255,255,.25) }
+:global(.dark) .nv-popup-input:focus {
+  border-color: #e05a5a;
+  box-shadow: 0 0 0 3px rgba(224,90,90,.18);
+}
+
+/* Buttons row */
+.nv-popup-btns {
+  display: flex; gap: 10px; width: 100%;
+  justify-content: center; margin-top: 4px;
+}
+
+/* Pill buttons */
+.nv-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; padding: 9px 22px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; font-family: inherit;
+  cursor: pointer; white-space: nowrap;
+  border: 1.5px solid transparent;
+  transition: background .15s, border-color .15s, color .15s, transform .1s, box-shadow .15s;
+}
+.nv-btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important }
+
+/* Ghost */
+.nv-btn-ghost { background: transparent; border-color: rgba(0,0,0,.14); color: #555 }
+.nv-btn-ghost:hover:not(:disabled) { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.22) }
+:global(.dark) .nv-btn-ghost { border-color: rgba(255,255,255,.14); color: rgba(255,255,255,.65) }
+:global(.dark) .nv-btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.26); color: rgba(255,255,255,.9) }
+
+/* Danger */
+.nv-btn-danger { background: rgba(224,90,90,.1); border-color: rgba(224,90,90,.32); color: #c0392b }
+.nv-btn-danger:hover:not(:disabled) { background: rgba(224,90,90,.2); border-color: rgba(224,90,90,.58); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(224,90,90,.18) }
+:global(.dark) .nv-btn-danger { background: rgba(224,90,90,.14); border-color: rgba(224,90,90,.38); color: #e05a5a }
+:global(.dark) .nv-btn-danger:hover:not(:disabled) { background: rgba(224,90,90,.26); border-color: rgba(224,90,90,.62); box-shadow: 0 4px 14px rgba(224,90,90,.22) }
+
+/* Spinner inside button */
+.nv-btn-spinner {
+  display: inline-block; width: 13px; height: 13px;
+  border: 2px solid rgba(192,57,43,.3); border-top-color: #c0392b;
+  border-radius: 50%; animation: nv-spin .7s linear infinite;
+}
+:global(.dark) .nv-btn-spinner { border-color: rgba(224,90,90,.25); border-top-color: #e05a5a }
+@keyframes nv-spin { to { transform: rotate(360deg) } }
+
+/* Bottom accent bar */
+.nv-popup-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+}
+.nv-popup-bar--danger { background: rgba(224,90,90,.18) }
+
+/* Transitions */
+.nv-backdrop-fade-enter-active,
+.nv-backdrop-fade-leave-active { transition: opacity .22s ease }
+.nv-backdrop-fade-enter-from,
+.nv-backdrop-fade-leave-to     { opacity: 0 }
+
+.nv-popup-pop-enter-active { transition: opacity .2s ease, transform .28s cubic-bezier(.34,1.56,.64,1) }
+.nv-popup-pop-leave-active { transition: opacity .16s ease, transform .18s ease }
+.nv-popup-pop-enter-from   { opacity: 0; transform: scale(.88) translateY(12px) }
+.nv-popup-pop-leave-to     { opacity: 0; transform: scale(.94) translateY(-6px) }
+
+/* ── Responsive */
+@media (max-width: 900px) {
+  .pf-grid { grid-template-columns: 1fr }
+  .pf-hero { flex-direction: column; align-items: flex-start }
+  .pf-hero-stats { padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; width: 100%; justify-content: space-between }
+}
