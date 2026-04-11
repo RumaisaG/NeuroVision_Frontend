@@ -40,7 +40,10 @@ export const scanService = {
   },
 
   async getAllScans() {
+    const getScansTrace = trace(perf, "api_get_scans");
+    getScansTrace.start();
     const { data } = await api.get('/scans')
+    getScansTrace.stop();
     return data.scans
   },
 

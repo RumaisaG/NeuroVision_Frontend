@@ -196,11 +196,11 @@ defineEmits(['openModal'])
 
 /*  Features  */
 const features = [
-  { img: 'features/feature1.png', title: 'Deep Learning Analysis',  desc: 'DenseNet-169 trained on thousands of MRI scans, achieving a strong accuracy across all four Alzheimer\'s stages.' },
-  { img: 'features/feature2.png', title: 'Exportable Reports',      desc: 'Generate comprehensive PDF reports including stage classification, probability breakdown, Grad-CAM overlays, and full metadata.' },
-  { img: 'features/feature3.png', title: 'Secure & Private',        desc: 'All MRI data is encrypted in transit and at rest. JWT-authenticated sessions protect every patient record.' },
-  { img: 'features/feature4.png', title: 'Grad-CAM Explainability', desc: 'Heatmaps highlight brain regions most influential in the classification, making every result clinically interpretable.' },
-  { img: 'features/feature5.png', title: 'Instant Analysis',        desc: 'Receive comprehensive classification results quickly, with confidence scores across all four disease stages.' },
+  { img: '/features/feature1.png', title: 'Deep Learning Analysis',  desc: 'DenseNet-169 trained on thousands of MRI scans, achieving a strong accuracy across all four Alzheimer\'s stages.' },
+  { img: '/features/feature2.png', title: 'Exportable Reports',      desc: 'Generate comprehensive PDF reports including stage classification, probability breakdown, Grad-CAM overlays, and full metadata.' },
+  { img: '/features/feature3.png', title: 'Secure & Private',        desc: 'All MRI data is encrypted in transit and at rest. JWT-authenticated sessions protect every patient record.' },
+  { img: '/features/feature4.png', title: 'Grad-CAM Explainability', desc: 'Heatmaps highlight brain regions most influential in the classification, making every result clinically interpretable.' },
+  { img: '/features/feature5.png', title: 'Instant Analysis',        desc: 'Receive comprehensive classification results quickly, with confidence scores across all four disease stages.' },
 ]
 
 /* Stages  */

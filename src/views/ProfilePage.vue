@@ -146,24 +146,6 @@
                   <span class="pf-toggle-thumb"></span>
                 </button>
               </div>
-              <div class="pf-pref-row">
-                <div>
-                  <div class="pf-pref-lbl">Auto-generate PDF reports</div>
-                  <div class="pf-pref-sub">Automatically create a PDF report for every completed scan</div>
-                </div>
-                <button class="pf-toggle" :class="prefs.pdf ? 'on' : 'off'" @click="prefs.pdf = !prefs.pdf" role="switch" :aria-checked="prefs.pdf">
-                  <span class="pf-toggle-thumb"></span>
-                </button>
-              </div>
-              <div class="pf-pref-row" style="border-bottom:none">
-                <div>
-                  <div class="pf-pref-lbl">Grad-CAM by default</div>
-                  <div class="pf-pref-sub">Always generate activation heatmaps with each analysis</div>
-                </div>
-                <button class="pf-toggle" :class="prefs.gradcam ? 'on' : 'off'" @click="prefs.gradcam = !prefs.gradcam" role="switch" :aria-checked="prefs.gradcam">
-                  <span class="pf-toggle-thumb"></span>
-                </button>
-              </div>
             </div>
 
             <!-- ── Danger Zone ── -->
