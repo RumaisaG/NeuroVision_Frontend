@@ -78,7 +78,6 @@
               <input type="password" class="form-input" placeholder="••••••••"
                 v-model="loginForm.password" @keyup.enter="doLogin" :disabled="auth.loading" />
             </div>
-            <div class="form-forgot"><a href="#">Forgot password?</a></div>
             <button class="btn-submit" @click="doLogin" :disabled="auth.loading">
               <span v-if="!auth.loading">Sign in</span>
               <span v-else class="spinner"></span>
