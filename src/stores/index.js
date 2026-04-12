@@ -3,20 +3,15 @@ import { ref, computed } from 'vue'
 import { authService } from '../services/api'
 
 export const useAuthStore = defineStore('auth', () => {
-  // ── State ──────────────────────────────────────────────────────────────────
-  // ✅ accessToken lives ONLY in memory — never localStorage, never a cookie.
-  //    It expires in 15 min. The httpOnly refreshToken cookie (set by backend)
-  //    is used to silently get a new one.
+  
   const accessToken = ref(null)
   const user        = ref(JSON.parse(sessionStorage.getItem('nv_user') || 'null'))
   const loading     = ref(false)
   const error       = ref(null)
 
-  // ── Getters ────────────────────────────────────────────────────────────────
   const isLoggedIn  = computed(() => !!accessToken.value)
   const currentUser = computed(() => user.value)
 
-  // ── Helpers ────────────────────────────────────────────────────────────────
   function setSession(token, u) {
     accessToken.value = token
     user.value        = u
@@ -30,7 +25,6 @@ export const useAuthStore = defineStore('auth', () => {
     sessionStorage.removeItem('nv_user')
   }
 
-  // ── Actions ────────────────────────────────────────────────────────────────
   async function register(payload) {
     loading.value = true
     error.value   = null

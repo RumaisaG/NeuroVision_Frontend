@@ -1,5 +1,6 @@
 import api from './api'
 
+// Service object containing all user-related API operations
 export const userService = {
 
   async getProfile() {

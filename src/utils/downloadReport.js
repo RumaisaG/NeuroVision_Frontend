@@ -1,13 +1,3 @@
-/**
- * utils/downloadReport.js
- *
- * Fetches a PDF report from YOUR OWN Express backend (which proxies it from
- * Supabase), triggers a browser "Save to PC" download dialog, and shows
- * a toast notification on success or failure.
- *
- * The backend proxy approach avoids all CORS issues — the browser only ever
- * talks to localhost:3000 (same origin as the API), never directly to Supabase.
- */
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
 

@@ -1,4 +1,4 @@
-// cypress.config.js — root of frontend/
+
 const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
@@ -18,7 +18,7 @@ module.exports = defineConfig({
     screenshotsFolder: 'cypress/screenshots',
 
     env: {
-      // Override in cypress.env.json (git-ignored) for real credentials
+  
       TEST_EMAIL:    'e2e.test@neurovision.test',
       TEST_PASSWORD: 'E2ETestPass123',
       TEST_FIRST:    'E2E',
